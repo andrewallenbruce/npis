@@ -1,5 +1,9 @@
 # Changelog
 
+## npis 0.0.2.9012 (2026-12-11)
+
+- bumped `vctrs` version
+
 ## npis 0.0.2.9011 (2026-11-25)
 
 - removed scientific formatting
