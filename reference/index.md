@@ -7,6 +7,7 @@
 
 - [`luhn_check()`](https://andrewallenbruce.github.io/npis/reference/luhn_check.md)
   [`check_digit()`](https://andrewallenbruce.github.io/npis/reference/luhn_check.md)
+  [`check_digit2()`](https://andrewallenbruce.github.io/npis/reference/luhn_check.md)
   : Luhn Check
 
 - [`npi()`](https://andrewallenbruce.github.io/npis/reference/npi.md) :

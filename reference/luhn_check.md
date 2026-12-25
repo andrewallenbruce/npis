@@ -8,6 +8,8 @@ Luhn Check
 luhn_check(x)
 
 check_digit(x, call = rlang::current_env())
+
+check_digit2(x)
 ```
 
 ## Arguments
