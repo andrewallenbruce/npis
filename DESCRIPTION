@@ -17,7 +17,7 @@ Imports:
     cli (>= 3.6.6),
     collapse (>= 2.1.9),
     ivs (>= 0.2.0),
-    matrixStats (>= 1.5.0),
+    rray (>= 0.2.0),
     methods,
     rlang (>= 1.3.0),
     stats,

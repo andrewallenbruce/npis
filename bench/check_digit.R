@@ -2,12 +2,12 @@ library(npis)
 library(bench)
 library(ggplot2)
 
-x1 <- npis::generate(1000L)
-x2 <- npis::generate(10000L)
-x3 <- npis::generate(100000L)
-x4 <- npis::generate(1000000L)
+x1 <- generate(1000L)
+x2 <- generate(10000L)
+x3 <- generate(100000L)
+x4 <- generate(1000000L)
 
-x <- bench::mark(
+x <- mark(
   `1K` = check_digit(x1),
   `10K` = check_digit(x2),
   `100K` = check_digit(x3),
@@ -15,7 +15,5 @@ x <- bench::mark(
   check = FALSE
 )
 
-x[, 1:9]
-
-ggplot2::autoplot(x, type = "jitter") +
-  ggthemes::theme_wsj()
+summary(x)[, 1:9]
+autoplot(x, type = "jitter")

@@ -80,12 +80,11 @@ minus_nine <- function(x) {
   cheapr::if_else_(x > 9L, x - 9L, x)
 }
 
-mINDEX <- c(1L, 3L, 5L, 7L, 9L)
-
 #' @inheritParams rlang::args_error_context
 #' @export
 #' @rdname luhn_check
 check_digit <- function(x, call = rlang::current_env()) {
+  MAT <- c(1L, 3L, 5L, 7L, 9L)
   if (!all_in_range(x)) {
     cli::cli_abort(
       "All input must be 10 digits",
@@ -100,32 +99,8 @@ check_digit <- function(x, call = rlang::current_env()) {
     byrow = TRUE
   )
 
-  x[, mINDEX] <- minus_nine(x[, mINDEX] * 2L)
-  # x <- Rfast::rowsums(x) + 24L
-  x <- matrixStats::rowSums2(x) + 24L
+  x[, MAT] <- rray::rray_slice_columns(x, MAT) |> rray::rray_multiply(2L)
+  x[, MAT] <- rray::rray_if_else(x[, MAT] > 9L, x[, MAT] - 9L, x[, MAT])
+  x <- as.vector(rray::rray_sum(x, axes = 2L) + 24L)
   as.integer(cheapr::ceiling_(x / 10L) * 10L - x)
-}
-
-#' @noRd
-check_digit2 <- function(x, call = rlang::current_env()) {
-  if (!all_in_range(x)) {
-    cli::cli_abort(
-      "All input must be 10 digits",
-      call = call
-    )
-  }
-
-  triplet_matrix <- function(x) {
-    x <- generate()
-    n <- vctrs::vec_size(x)
-    v <- list(
-      x = explode(x %/% 10L),
-      i = vctrs::vec_rep(seq(9L), n),
-      j = vctrs::vec_rep_each(seq(n), 9L)
-    )
-    i <- v$i %% 2L == 1L
-    v$v[i] <- minus_nine(v$v[i] * 2L)
-    v$x <- collapse::fsum(vctrs::vec_split(v$v, v$j)$val) + 24L
-    as.integer(cheapr::ceiling_(v$x / 10L) * 10L - v$x)
-  }
 }
