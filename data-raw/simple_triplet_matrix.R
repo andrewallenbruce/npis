@@ -90,3 +90,23 @@ check_digit2 <- function(x, call = rlang::current_env()) {
     as.integer(cheapr::ceiling_(v$x / 10L) * 10L - v$x)
   }
 }
+
+#' @noRd
+explode2 <- function(x) {
+  as.integer(
+    unlist_(
+      collapse::t_list(
+        strsplit(
+          as.character(x),
+          split = "",
+          fixed = TRUE
+        )
+      )
+    )
+  )
+}
+
+#' @noRd
+minus_nine <- function(x) {
+  cheapr::if_else_(x > 9L, x - 9L, x)
+}
