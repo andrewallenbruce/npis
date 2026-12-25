@@ -1,5 +1,9 @@
 # Changelog
 
+## npis 0.0.2.9013 (2026-12-24)
+
+- added `rray` dependency
+
 ## npis 0.0.2.9012 (2026-12-11)
 
 - bumped `vctrs` version
