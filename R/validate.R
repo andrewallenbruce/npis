@@ -64,13 +64,14 @@ explode <- function(x) {
 #' @export
 #' @rdname luhn_check
 check_digit <- function(x, call = rlang::current_env()) {
-  MAT <- c(1L, 3L, 5L, 7L, 9L)
   if (!all_in_range(x)) {
     cli::cli_abort(
       "All input must be 10 digits",
       call = call
     )
   }
+
+  i <- c(1L, 3L, 5L, 7L, 9L)
 
   x <- matrix(
     explode(x %/% 10L),
@@ -79,8 +80,28 @@ check_digit <- function(x, call = rlang::current_env()) {
     byrow = TRUE
   )
 
-  x[, MAT] <- rray::rray_slice_columns(x, MAT) |> rray::rray_multiply(2L)
-  x[, MAT] <- rray::rray_if_else(x[, MAT] > 9L, x[, MAT] - 9L, x[, MAT])
+  x[, i] <- rray::rray_slice_columns(x, i) |> rray::rray_multiply(2L)
+  x[, i] <- rray::rray_if_else(x[, i] > 9L, x[, i] - 9L, x[, i])
   x <- as.vector(rray::rray_sum(x, axes = 2L) + 24L)
+  as.integer(cheapr::ceiling_(x / 10L) * 10L - x)
+}
+
+#' @export
+#' @rdname luhn_check
+check_digit2 <- function(x) {
+  i <- c(1L, 3L, 5L, 7L, 9L)
+
+  x <- matrix(
+    explode(x %/% 10L),
+    nrow = vctrs::vec_size(x),
+    ncol = 9L,
+    byrow = TRUE
+  )
+
+  # rray::rray_slice_assign_columns(x, i, value = rray::rray_slice_columns(x, i) |> rray::rray_multiply(2L))
+  v <- rray::rray_slice_columns(x, i) |> rray::rray_multiply(2L)
+  v <- rray::rray_if_else(rray::rray_greater_than(v, 9L), rray::rray_subtract(v, 9L), v)
+  x <- rray::rray_slice_assign_columns(x, i, v)
+  x <- rray::rray_sum(x, axes = 2L) |> rray::rray_add(24L) |> as.vector()
   as.integer(cheapr::ceiling_(x / 10L) * 10L - x)
 }

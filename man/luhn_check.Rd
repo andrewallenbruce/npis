@@ -3,11 +3,14 @@
 \name{luhn_check}
 \alias{luhn_check}
 \alias{check_digit}
+\alias{check_digit2}
 \title{Luhn Check}
 \usage{
 luhn_check(x)
 
 check_digit(x, call = rlang::current_env())
+
+check_digit2(x)
 }
 \arguments{
 \item{x}{an integer vector}
