@@ -3,22 +3,14 @@
 \name{luhn_check}
 \alias{luhn_check}
 \alias{check_digit}
-\alias{check_digit2}
 \title{Luhn Check}
 \usage{
 luhn_check(x)
 
-check_digit(x, call = rlang::current_env())
-
-check_digit2(x)
+check_digit(x)
 }
 \arguments{
 \item{x}{an integer vector}
-
-\item{call}{The execution environment of a currently
-running function, e.g. \code{caller_env()}. The function will be
-mentioned in error messages as the source of the error. See the
-\code{call} argument of \code{\link[rlang:abort]{abort()}} for more information.}
 }
 \value{
 An integer vector
