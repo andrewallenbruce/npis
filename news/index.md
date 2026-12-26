@@ -1,5 +1,11 @@
 # Changelog
 
+## npis 0.0.2.9014 (2026-12-26)
+
+- speed-up to
+  [`npi()`](https://andrewallenbruce.github.io/npis/reference/npi.md)’s
+  Luhn check ([\#2](https://github.com/andrewallenbruce/npis/issues/2))
+
 ## npis 0.0.2.9013 (2026-12-24)
 
 - added `rray` dependency
