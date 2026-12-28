@@ -69,3 +69,29 @@ new_npi <- function(x = integer(), call = rlang::current_env()) {
 is_npi <- function(x) {
   inherits(x, "npi")
 }
+
+#' @noRd
+npi2 <- function(x = integer()) {
+  x <- vctrs::vec_cast(x, integer())
+
+  if (!all_in_range(x)) {
+    x <- cheapr::replace_(x, cheapr::which_(in_range(x), TRUE), 1000000005L)
+  }
+  new_npi2(x)
+}
+
+#' @noRd
+new_npi2 <- function(x = integer(), call = rlang::current_env()) {
+  if (!is.integer(x)) {
+    cli::cli_abort(
+      "{.arg x} must be an integer, not {.obj_type_friendly {x}}.",
+      call = call
+    )
+  }
+  vctrs::new_vctr(x, luhn = check_digit(x), class = "npi")
+}
+
+#' @noRd
+get_luhn <- function(x) {
+  attr(x, "luhn", exact = TRUE)
+}
