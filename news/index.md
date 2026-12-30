@@ -1,5 +1,9 @@
 # Changelog
 
+## npis 0.0.2.9015 (2026-12-29)
+
+- check digit pattern
+
 ## npis 0.0.2.9014 (2026-12-26)
 
 - speed-up to
