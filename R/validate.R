@@ -1,4 +1,4 @@
-VALID_NPI_RANGE <- ivs::iv(1000000004L, 1999999993L)
+VALID_NPI_RANGE <- ivs::iv(1000000004L, 1999999992L + 1L)
 
 #' @noRd
 in_range <- function(x) {
@@ -20,7 +20,7 @@ all_in_range <- function(x) {
 #' luhn_check(x)
 #' @export
 luhn_check <- function(x) {
-  i <- vctrs::vec_compare(x %% 10L, check_digit2(x), na_equal = TRUE) %!=% 0L
+  i <- vctrs::vec_compare(x %% 10L, check_digit(x), na_equal = TRUE) %!=% 0L
   if (!vctrs::vec_is_empty(i)) {
     collapse::setv(
       x,
