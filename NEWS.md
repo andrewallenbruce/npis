@@ -1,5 +1,10 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# npis 0.0.2.9016 (2027-01-01)
+
+* new method for generating random valid  NPIs in `generate()`
+
+
 # npis 0.0.2.9015 (2026-12-29)
 
 * check digit pattern
