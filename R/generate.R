@@ -8,6 +8,18 @@ sample_valid <- function(n) {
   cheapr::sample_(npis::examples, size = n, replace = TRUE)
 }
 
+#' @noRd
+create_valid <- function(n = 100L) {
+  x <- cheapr::sample_(
+    cheapr::seq_(from = 1000000004L, to = 1999999992L, size = 10000L),
+    size = n * 100L,
+    replace = TRUE
+  ) |>
+    as.integer()
+
+  x[last_digit(x) %==% check_digit(x)]
+}
+
 #' Generate random NPIs
 #'
 #' Creates an integer vector of random NPIs.
@@ -28,7 +40,7 @@ generate <- function(n = 10L, prop_na = 0, syntactic = TRUE, valid = FALSE) {
   x <- if (n >= 100L) n %/% 10L else 1L
 
   if (valid) {
-    return(sample_valid(n))
+    return(create_valid(n))
   }
 
   check_number_decimal(prop_na, min = 0, max = 1)

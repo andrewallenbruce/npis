@@ -3,8 +3,7 @@ check_digit(2000000000L)
 check_digit(1999999992L)
 
 library(collapse)
-x <- cheapr::sequence_(size = 100000000L, from = 1000000004L)
-x <- cheapr::c_(1000000000:1000000003, x)
+x <- cheapr::sequence_(size = 100000000L, from = 1000000000L)
 length(x) <- 100000000L
 x[length(x)]
 x - 1000000004L
@@ -17,26 +16,32 @@ d <- check_digit(x)
 i %!=% d |> length()
 i %==% d |> length()
 
+x <- cheapr::sequence_(size = 1000L, from = 1000000000L)
+x <- x + 1000L
+i <- last_digit(x)
+d <- check_digit(x)
+i %!=% d |> length()
+i %==% d |> length()
 dt <- cheapr::fast_df(
   .args = list(
-    x = x[1:10000],
-    i = i[1:10000],
-    d = d[1:10000]
+    npi = x,
+    i = i,
+    d = d
   )
 )
-
+dt |> head()
 dt$v <- dt$i - dt$d
-dt$N <- dt$x - dt$v
-head(dt, 70)
+# dt$N <- dt$npi - dt$v
+head(dt, 100)
+dt[dt$v == 0L, ]
 
 vctrs::vec_run_sizes(d) |>
-  vctrs::vec_count() |>
-  head(50)
+  vctrs::vec_count(sort = "location")
+vctrs::vec_count(d, sort = "location")
 
-vctrs::vec_count(d)
-vctrs::vec_count(d[1:10000])
+cheapr::rep_each_(c(4L, 2L, 0L, 8L, 6L, 3L, 1L, 9L, 7L, 5L), 10L)
 # The check digit appears to follow this repeating pattern, in runs of 10
-# Even numbers: 4-2-0-8-6 | Odd numbers: 3-1-9-7-5
+# Even: 4-2-0-8-6 | Odd: 3-1-9-7-5
 #
 #      key    count
 #   1    4 10000000
