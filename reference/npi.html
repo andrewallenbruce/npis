@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">npis</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2.9015</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2.9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,37 +74,37 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="op">(</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">npi</span><span class="op">(</span><span class="fu"><a href="generate.html">generate</a></span><span class="op">(</span><span class="fl">1000L</span><span class="op">)</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;npi[108]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1002409476 1008702189 1017230826 1020520692 1022450088 1039036045</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 1043922131 1046441717 1054424191 1061606632 1071992402 1072504008</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] 1078716077 1087703983 1088553312 1091496178 1103965103 1138696863</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] 1141343958 1145194431 1160722009 1180418919 1190689327 1229241249</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] 1239989415 1243122607 1251402768 1261740579 1267308058 1286048735</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [31] 1289863916 1295122570 1307516645 1326425901 1329292738 1333182750</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [37] 1333943649 1336765965 1338155603 1360365005 1361213915 1377132778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [43] 1379597465 1382262305 1384734558 1386403624 1403741576 1418224782</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] 1433101155 1434864512 1442077834 1466572520 1467280867 1479638417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [ reached 'max' / getOption("max.print") -- omitted 54 entries ]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;npi[94]&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1002931438 1022938389 1036300295 1080426814 1087338244 1088242395</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 1104033042 1112957000 1130861648 1168740482 1174790992 1180260626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] 1192527715 1197712551 1222252995 1243451683 1259736134 1260495027</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] 1268790346 1270592094 1282290943 1284980590 1295271070 1314035795</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] 1316364680 1328528629 1338524519 1364288328 1395139094 1397821707</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31] 1398156749 1400436881 1404387262 1404438123 1417693276 1425918947</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] 1435192343 1438235370 1440402661 1440755621 1441018870 1456553910</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [43] 1519109668 1525404673 1531392946 1531938581 1539223044 1560069019</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] 1570676746 1571995939 1581549965 1590020016 1590812735 1595477930</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [ reached 'max' / getOption("max.print") -- omitted 40 entries ]</span>
 <span class="r-in"><span><span class="fu"><a href="is_npi.html">is_npi</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>npi <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 108 × 1</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 94 × 1</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           npi</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;npi&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1002409476</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1008702189</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1017230826</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 1020520692</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 1022450088</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 1039036045</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 1043922131</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1046441717</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1054424191</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1061606632</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 98 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1002931438</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1022938389</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1036300295</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 1080426814</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 1087338244</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 1088242395</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 1104033042</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1112957000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 1130861648</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 1168740482</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 84 more rows</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       Min.    1st Qu.     Median       Mean    3rd Qu.       Max. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1002409476 1259156126 1481450979 1473755888 1710890998 1985342223 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1002931438 1314618016 1549646032 1546241483 1794505047 1998524395 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

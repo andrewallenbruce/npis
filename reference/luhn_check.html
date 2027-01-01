@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">npis</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2.9015</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2.9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,12 +67,31 @@
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="generate.html">generate</a></span><span class="op">(</span>valid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%%</a></span> <span class="fl">10L</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 0 2 6 8 1 7 3 3 2 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [77] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
 <span class="r-in"><span><span class="fu">check_digit</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 0 2 6 8 1 7 3 3 2 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [77] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
 <span class="r-in"><span><span class="fu">luhn_check</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1750393690 1407888092 1720259476 1679516728 1093861601 1699755967</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 1063461523 1306395173 1275518532 1730499336</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1614261422 1963396332 1584758472 1684268422 1667066702 1668966892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 1909690962 1856585652 1719471942 1800480042 1923792372 1555755572</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] 1640164012 1672467242 1570557052 1854485442 1679367932 1757575752</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] 1588558852 1850885082 1885388532 1994299422 1816081602 1913891382</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] 1954895482 1608160812 1868186812 1570557052 1944794472 1666366632</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31] 1922592252 1959195912 1705970592 1880388032 1760376032 1788978892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] 1633563352 1517151712 1603860382 1741074102 1587158712 1979497942</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [43] 1823582352 1927592752 1599659962 1616861682 1821482142 1836583652</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] 1764176412 1644464442 1651665162 1904690462 1532453242 1796979692</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [55] 1669666962 1881088102 1820282022 1556255622 1724372432 1703370332</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [61] 1670067002 1642764272 1982498242 1774077402 1994299422 1839683962</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [67] 1849384932 1512151212 1577957792 1888488842 1763676362 1904490442</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [73] 1705270522 1958495842 1791979192 1916991692 1668966892 1935593552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [79] 1733773372 1594459442 1945994592 1598959892 1700970092 1508450842</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [85] 1739273922 1547554752 1792479242 1613761372 1653565352 1964096402</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [91] 1966696662 1896689662 1636663662 1776677662 1728172812 1908990892</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [97] 1602460242 1594459442 1903290322</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
